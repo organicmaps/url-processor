@@ -30,12 +30,14 @@
     // Should match the links on the website above.
     var betaAndroidFirebase = 'https://appdistribution.firebase.dev/i/f3e918f9abc40c9c';
     var betaTestFlight = 'https://testflight.apple.com/join/lrKCl08I';
+    var flatpakUrl = 'https://flathub.org/apps/app.organicmaps.desktop';
 
     var isiOS = navigator.platform.substring(0, 2) === 'iP' ||  // iPhone, iPad, iPod, including simulators.
       (navigator.userAgent.includes('Mac') && 'ontouchend' in document);  // iPad on iOS 13+.
 
     var isAndroid = !isiOS && /(android)/i.test(navigator.userAgent);
     var isDesktop = !isiOS && !isAndroid;
+    var isLinux = isDesktop && /linux/i.test(navigator.userAgent);
 
     var redirectUrl = defaultUrl;
     var path = new URL(window.location.href).pathname.toLowerCase();
@@ -44,6 +46,8 @@
       redirectUrl = betaAndroidFirebase;
     } else if (isiOS) {
       redirectUrl = betaTestFlight;
+    } else if (isLinux) {
+      redirectUrl = flatpakUrl;
     }
     window.open(redirectUrl, '_self');
   </script>

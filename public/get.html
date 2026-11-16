@@ -33,21 +33,25 @@
     var googlePlayUrl = 'https://play.google.com/store/apps/details?id=app.organicmaps';
     var appGalleryUrl = 'https://appgallery.huawei.com/#/app/C104325611';
     var fdroidUrl = 'https://f-droid.org/en/packages/app.organicmaps/';
+    var flatpakUrl = 'https://flathub.org/apps/app.organicmaps.desktop';
 
     var isiOS = navigator.platform.substring(0, 2) === 'iP' ||  // iPhone, iPad, iPod, including simulators.
       (navigator.userAgent.includes('Mac') && 'ontouchend' in document);  // iPad on iOS 13+.
 
     var isAndroid = !isiOS && /(android)/i.test(navigator.userAgent);
     var isDesktop = !isiOS && !isAndroid;
+    var isLinux = isDesktop && /linux/i.test(navigator.userAgent);
 
     var redirectUrl = defaultUrl;
     var path = new URL(window.location.href).pathname.toLowerCase();
 
     if (isAndroid) {
       if (navigator.userAgent.includes('Huawei')) redirectUrl = appGalleryUrl;
-      else if (pathname === '/get') redirectUrl = googlePlayUrl;
+      else if (path === '/get') redirectUrl = googlePlayUrl;
     } else if (isiOS) {
       redirectUrl = appStoreUrl;
+    } else if (isLinux) {
+      redirectUrl = flatpakUrl;
     }
     window.open(redirectUrl, '_self');
   </script>
